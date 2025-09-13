@@ -1,0 +1,75 @@
+.campus-section {
+    margin: 80px auto 40px auto;
+    display: flex;
+    justify-content: center;
+    width: 90%;
+    gap: 25px;
+    flex-wrap: wrap; /* allows items to wrap to new line */
+}
+
+.photo {
+    width: 100%;
+    border-radius: 15px;
+    display: block;
+    height: 300px;
+}
+
+/* Button styles */
+.btnn {
+    background-color: #2a18c9;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 14px 25px;
+    border-radius: 30px;
+    border: 0;
+    outline: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btnn img {
+    width: 20px;
+    margin-left: 10px;
+}
+
+.btnclass {
+    text-align: center;
+}
+
+
+@media (max-width: 1024px) {
+    .campus-section {
+        justify-content: space-around;
+    }
+
+    .campus-section div {
+        flex: 1 1 45%; 
+    }
+
+    .photo {
+        height: 250px;
+    }
+}
+
+
+@media (max-width: 768px) {
+    .campus-section {
+        flex-direction: column; 
+        align-items: center;
+    }
+
+    .campus-section div {
+        flex: 1 1 100%; 
+    }
+
+    .photo {
+        height: 200px;
+    }
+
+    .btnn {
+        font-size: 14px;
+        padding: 12px 20px;
+    }
+}

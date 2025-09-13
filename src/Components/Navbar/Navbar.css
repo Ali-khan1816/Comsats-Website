@@ -1,0 +1,105 @@
+nav {
+  width: 100%;
+  color: white;
+  display: flex;
+  padding: 4px 0;
+  position: fixed;
+  top: 0;
+  left: 0;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 10;
+}
+
+.logo {
+  width: 180px;
+  color: white;
+  font-size: 2rem;
+}
+
+nav ul {
+  display: flex;
+}
+
+nav ul li {
+  display: inline-block;
+  list-style: none;
+  margin: 5px 20px;
+}
+
+.navbarclass {
+  background: #212EA0;
+  color: white;
+}
+
+.navbarclass .logo {
+  filter: brightness(0) invert(0);
+  color: white;
+}
+
+.menu-toggle {
+  display: none;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+/* ----------- Media Queries ----------- */
+
+/* Tablet */
+@media (max-width: 1024px) {
+  nav {
+    padding: 10px 20px;
+  }
+  nav ul {
+    gap: 15px;
+  }
+  .logo {
+    width: 150px;
+  }
+}
+
+/* Mobile menu */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block; /* show hamburger on mobile */
+  }
+
+  nav ul {
+    display: none; /* hide by default */
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    margin-top: 10px;
+    background: #212EA0; /* give background to dropdown */
+    padding: 10px;
+  }
+
+  nav ul.active {
+    display: flex; /* show when menuOpen=true */
+  }
+
+  nav ul li {
+    margin: 10px 0;
+  }
+
+  .btn {
+    width: 100%;
+    padding: 10px;
+    align-items: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .logo {
+    width: 120px;
+  }
+
+  nav ul li a {
+    font-size: 14px;
+  }
+
+  .btn {
+    font-size: 14px;
+    padding: 8px;
+  }
+}

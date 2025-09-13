@@ -1,0 +1,102 @@
+.swiper {
+  padding-left: 290px;
+}
+
+.card {
+  background-color: rgb(208, 201, 214);
+  border-radius: 10px;
+  padding: 20px;
+  max-width: 490px;
+}
+
+.picture {
+  height: 90px;
+  padding: 5px;
+  border-radius: 55px;
+  border: blue solid 5px;
+}
+
+.picture-discription {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.name-discription {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+p {
+  opacity: 0.7;
+}
+
+@media (max-width: 1024px) {
+  .swiper {
+    padding-left: 100px; 
+  }
+
+  .card {
+    max-width: 400px;
+  }
+
+  .picture {
+    height: 80px;
+  }
+}
+
+
+@media (max-width: 768px) {
+  .swiper {
+    padding-left: 20px; 
+  }
+
+  .card {
+    max-width: 90%; 
+    padding: 15px;
+  }
+
+  .picture {
+    height: 70px;
+    border: 3px solid blue;
+  }
+
+  .name-discription h3 {
+    font-size: 16px;
+  }
+
+  .name-discription p {
+    font-size: 14px;
+  }
+
+  p {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+}
+
+
+@media (max-width: 480px) {
+  .swiper {
+    padding-left: 10px;
+  }
+
+  .card {
+    max-width: 100%;
+    padding: 12px;
+  }
+
+  .picture {
+    height: 60px;
+  }
+
+  .name-discription h3 {
+    font-size: 14px;
+  }
+
+  .name-discription p,
+  p {
+    font-size: 12px;
+  }
+}

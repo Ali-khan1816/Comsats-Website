@@ -1,0 +1,19 @@
+.title{
+    text-align: center;
+    font-size: 16px;
+    font-weight: 600px;
+    margin: 70px 0 30px;
+    text-transform: uppercase;
+    color: #161f6b;
+}
+.title h2{
+    font-size: 32px;
+    margin-top: 5px;
+    color: #050e7a;
+    text-transform: none;
+}
+.title p{
+    font-weight: bold;
+    color: #050e7a;
+
+}

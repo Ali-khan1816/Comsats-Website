@@ -1,0 +1,87 @@
+.programs{
+    margin: 80px auto;
+    display: flex;
+    justify-content: center;
+    width: 90%;
+    justify-content: space-between;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+.program img{
+    width: 100%;
+    border-radius: 20px;
+    display: block;
+}
+.program{
+    flex-basis: 31%;
+    position: relative;
+}
+.caption{
+    border-radius: 10px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    color: white;
+    cursor: pointer;
+    opacity: 0;
+    padding-top: 70%;
+    transition: 0.4s;
+}
+.caption img{
+    width: 60px;
+    margin-bottom: 10px;
+}
+.program:hover .caption{
+    opacity: 1;
+    background: linear-gradient(rgba(150, 137, 230, 0.7),rgba(157, 146, 228, 0.7));
+    padding-top: 0;
+}
+
+/* media Queries apply */
+
+@media (max-width: 1024px){
+    .program{
+        flex-basis: 48%;
+    }
+    .caption img{
+        width: 50px;
+    }
+}
+@media (max-width: 768px){
+    .program{
+        gap: 20px;
+    }
+    .program{
+        flex-basis: 100%;
+    }
+    .caption img{
+        width: 45px;
+    }
+    .caption p{
+        font-size: 16px;
+    }
+}
+@media (max-width: 480px) {
+  .programs {
+    margin: 40px auto;
+    gap: 15px;
+  }
+
+  .program {
+    flex-basis: 100%; 
+  }
+
+  .caption img {
+    width: 40px;
+  }
+
+  .caption p {
+    font-size: 14px;
+  }
+}
