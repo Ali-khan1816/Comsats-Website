@@ -1,62 +1,49 @@
-import React from 'react'
-import './Navbar.css'
-import logo6 from '../../assets/logo6.png'
-import { useState, useEffect } from 'react'
-// import { Link, useLocation  } from 'react-router-dom'
+import React, { useState, useEffect } from 'react';
+import './Navbar.css';
+import logo7 from '../../assets/logo7.png';
 
 const Navbar = () => {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [scroll, setScroll] = useState(false);
 
-  const [menuOpen, setMenuOpen]=useState(false);
-//   const location =useLocation();
-//   const path=location.pathname;
-
-//   const navBarClasses={
-//     "/":"home",
-//     "/program":"navbarclass",
-//     "/about":"navbarclass",
-//     "/campus":"navbarclass",
-//     "/testimonails":"navbarclass",
-//     "/contact": "navbarclass"
-//   }
-//   const navbarClass = navBarClasses[path] || "home"
-
-  const [scroll , setScroll]=useState(false);
-  useEffect(()=>{
-    const hendleScroll=()=>{
-      setScroll(window.scrollY > 50);
-    }
-    window.addEventListener("scroll", hendleScroll);
-    return ()=>{
-      window.removeEventListener("scroll",hendleScroll);
-    }
-  },[]);
+  useEffect(() => {
+    const handleScroll = () => setScroll(window.scrollY > 50);
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   return (
-    <nav className= {`container ${scroll ? "navbarclass":""}`}>
-      <img src={logo6} alt='Logo' className='logo'></img>
-      {/* <ul>
-        <Link to='/'><li>Home</li> </Link>
-        <Link to='/program'><li>Program</li></Link>
-        <Link to='/about'><li>About Us</li></Link>
-        <Link to='/campus'><li>Campus</li></Link>
-        <Link to='/testimonails'><li>Testimonails</li></Link>
-        <Link to='/contact'><li><button className='btn'>Contact Us</button></li></Link>
-      </ul> */}
-
-       <div 
-            className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)}>
-            {menuOpen ? "✖" : "☰"}
+    <nav className={`navbar ${scroll ? 'navbarclass' : ''}`}>
+      {/* logo (left) */}
+      <div className="logo-wrap">
+        <img src={logo7} alt="COMSATS" className="logo" />
       </div>
-      <ul className={menuOpen ? "active" : ""}>
-          <li><a href="#home">Home</a></li>
-          <li><a href="#program">Program</a></li>
-          <li><a href="#about">About Us</a></li>
-          <li><a href="#campus">Campus</a></li>
-          <li><a href="#testimonails">Testimonials</a></li>
-          <li><a href="#contact"><button className='btn'>Contact Us</button></a></li>
-    </ul>
+
+      {/* nav links (desktop + mobile) */}
+      <ul className={`nav-links ${menuOpen ? 'active' : ''}`}>
+        <li><a href="#home" onClick={() => setMenuOpen(false)}>Home</a></li>
+        <li><a href="#program" onClick={() => setMenuOpen(false)}>Program</a></li>
+        <li><a href="#about" onClick={() => setMenuOpen(false)}>About Us</a></li>
+        <li><a href="#campus" onClick={() => setMenuOpen(false)}>Campus</a></li>
+        <li><a href="#testimonails" onClick={() => setMenuOpen(false)}>Testimonials</a></li>
+        <li>
+          <a href="#contact" onClick={() => setMenuOpen(false)}>
+            <button className="btn">Contact Us</button>
+          </a>
+        </li>
+      </ul>
+
+      {/* hamburger (now at right) */}
+      <button
+        className="menu-toggle"
+        onClick={() => setMenuOpen(!menuOpen)}
+        aria-expanded={menuOpen}
+        aria-label="Toggle menu"
+      >
+        {menuOpen ? '✖' : '☰'}
+      </button>
     </nav>
-  )
-}
+  );
+};
 
 export default Navbar;
